@@ -363,7 +363,7 @@
     <noscript>
       <h1>Berakhah — Joyería con Propósito en Medellín</h1>
       <p>Collares, anillos ajustables, aretes, candongas y pulseras con significado. Empaque de regalo incluido y entrega rápida en Medellín y el Valle de Aburrá, también por Rappi.</p>
-      <p><a href="https://berakhahmedellin.pythonanywhere.com/">Ver la colección completa</a> · <a href="https://www.rappi.com.co/tiendas/900419085-berakhah-mt-enc">Pedir en Rappi</a> · <a href="https://wa.me/573017517177">WhatsApp</a></p>
+      <p><a href="https://berakahhshop.onrender.com/">Ver la colección completa</a> · <a href="https://www.rappi.com.co/tiendas/900419085-berakhah-mt-enc">Pedir en Rappi</a> · <a href="https://wa.me/573017517177">WhatsApp</a></p>
     </noscript>
 
     <div class="iframe-container">
@@ -584,26 +584,24 @@
       /*
        * Origen de la tienda para berakhahmedellin.shop (index.html y las fichas producto/<CÓDIGO>/).
        *
-       * La tienda real corre en PythonAnywhere o en Render y se muestra dentro de un iframe.
-       *   PRINCIPAL: la que ven todos los clientes. Para mudarse a Render basta cambiar 'pa' por 'render'.
-       *   Respaldo:  si la principal no avisa que cargó a tiempo, se carga sola la otra.
+       * La tienda real corre en Render y se muestra dentro de un iframe (PythonAnywhere quedó apagado).
+       *   PRINCIPAL: la que ven todos los clientes. Render gratis se duerme sin visitas y tarda ~1 min en despertar:
+       *              se espera hasta 70 s y, si no avisa que cargó, se muestra lo que haya.
        *   Visitas:   la tienda pregunta (ORIGEN_VISITA?) de dónde llegó la persona; aquí se guarda el referido y los
        *              parámetros de llegada (utm_*, fbclid, gclid) antes de que la dirección visible se limpie.
        *              ?no_contar=1 deja de contar las visitas de este navegador (dueños); ?no_contar=0 lo revierte.
-       *   Pruebas:   ?origen=render · ?origen=pa · ?origen=auto (volver a lo normal). Queda guardado solo en ese navegador
-       *              y no se muestra en la página: el servidor elegido se ve en la consola (F12).
+       *   Pruebas:   ?origen=<clave de SERVIDORES> · ?origen=auto (volver a lo normal). Queda guardado solo en ese
+       *              navegador y no se muestra en la página: el servidor elegido se ve en la consola (F12).
        */
       window.BerakhahTienda = (function () {
         'use strict';
 
         var SERVIDORES = {
-          pa: { nombre: 'PythonAnywhere', url: 'https://berakhahmedellin.pythonanywhere.com', espera: 12000 },
           render: { nombre: 'Render', url: 'https://berakahhshop.onrender.com', espera: 70000 } // Render gratis tarda ~1 min si estaba dormido
         };
-        var PRINCIPAL = 'pa';
+        var PRINCIPAL = 'render';
         var CLAVE = 'berakhah_origen';
-        // Páginas de un pedido: el pedido solo existe en la tienda principal, así que no se cambia de servidor
-        // (en la otra saldría "pedido no encontrado"). Se muestran apenas cargan.
+        // Páginas de un pedido: se muestran apenas cargan (no esperan el aviso de la tienda).
         var SIN_RESPALDO = /^\/(seguimiento|pagar)(\/|\?|$)/;
 
         function leer() { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } }
@@ -664,8 +662,8 @@
             }
             temporizador = setTimeout(function () {
               if (respondio) return;
-              if (!forzado && clave === PRINCIPAL) {
-                var otra = clave === 'pa' ? 'render' : 'pa';
+              var otra = Object.keys(SERVIDORES).filter(function (k) { return k !== clave; })[0];
+              if (!forzado && clave === PRINCIPAL && otra) {
                 console.warn('[Berakhah] ' + SERVIDORES[clave].nombre + ' no respondió; cargando ' + SERVIDORES[otra].nombre + '.');
                 cargar(otra);
               } else if (op.alCargar) {
@@ -730,7 +728,7 @@
       const panel = /^\/(admin|login|pedir-rappi)(\/|\?|#|$)/.test(ruta);
       if (panel) {
         const servidor = window.BerakhahTienda ? BerakhahTienda.SERVIDORES[BerakhahTienda.PRINCIPAL].url
-                                                : 'https://berakhahmedellin.pythonanywhere.com';
+                                                : 'https://berakahhshop.onrender.com';
         window.location.replace(servidor + ruta);
       }
       // URL visible limpia (sin ?p= ni ?origen=), conservando los datos de la página (ej. el número de pedido)
@@ -739,7 +737,7 @@
       if (panel) {
         // ya se está abriendo el panel
       } else if (!window.BerakhahTienda) {
-        iframe.src = 'https://berakhahmedellin.pythonanywhere.com' + ruta;
+        iframe.src = 'https://berakahhshop.onrender.com' + ruta;
         iframe.addEventListener('load', hideLoader);
       } else BerakhahTienda.iniciar({
         iframe,
