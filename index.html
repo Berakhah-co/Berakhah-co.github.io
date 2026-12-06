@@ -99,11 +99,7 @@
 
     <link rel="preload" as="image" href="/static/iconos/logo-oro.webp" fetchpriority="high" />
 
-    <!-- Google Fonts for Premium Branding -->
-    <!-- Sin bloquear la primera pintura: la fuente llega después y la pantalla de carga se ve al instante -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <!-- Sin fuentes externas: la pantalla de carga usa Georgia (viene en todos los teléfonos) y se ve al instante -->
 
     <style>
       body,
@@ -192,7 +188,7 @@
         animation-delay: calc(var(--i) * 0.12s - 1.2s);
       }
       .loader-texto {
-        font-family: 'Playfair Display', 'Didot', 'Georgia', serif;
+        font-family: Georgia, 'Times New Roman', serif;
         font-style: italic;
         color: #e6c56f;
         font-size: 1.15rem;
@@ -225,6 +221,17 @@
         visibility: hidden;
         pointer-events: none;
       }
+      .loader-whatsapp {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 10px 18px;
+        border: 1px solid rgba(230, 197, 111, 0.55);
+        border-radius: 999px;
+        color: #e6c56f;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 0.95rem;
+        text-decoration: none;
+      }
       /* El contenedor que manejará el scroll si el iframe crece en iOS */
       /* Contenedor fluido envolvente nativo para iOS */
       .iframe-container {
@@ -243,7 +250,7 @@
         margin: 0 auto;
         padding: 32px 16px;
         color: #e8e2d6;
-        font-family: 'Outfit', sans-serif;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       .seo-home a {
         color: #d4af37;
@@ -342,7 +349,7 @@
           <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span>
           <span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span>
         </div>
-        <div class="loader-texto">Cargando…</div>
+        <div class="loader-texto" id="loader-texto">Cargando…</div>
         <svg class="loader-adorno" viewBox="0 0 340 22" aria-hidden="true">
           <defs>
             <linearGradient id="linea" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0">
@@ -388,9 +395,9 @@
           <li><a href="/producto/B-95/">Collar Fuerza Y Dignidad B-95</a> · $77.900</li>
           <li><a href="/producto/B-97/">Collar Mensaje De Esperanza B-97</a> · $74.990</li>
           <li><a href="/producto/B-94/">Collar Luz Del Cielo B-94</a> · $87.900</li>
-          <li><a href="/producto/B-93/">Collar Destino Propósito B-93</a> · $52.900</li>
+          <li><a href="/producto/B-93/">Collar Destino Propósito B-93</a> · $74.990</li>
           <li><a href="/producto/B-100/">Collar, Pulsera Y Aretes De Topitos Para Mamá B-100</a> · $118.900</li>
-          <li><a href="/producto/B-92/">Collar Vuelo De Fe B-92</a> · $72.400</li>
+          <li><a href="/producto/B-92/">Collar Vuelo De Fe B-92</a> · $86.900</li>
           <li><a href="/producto/B-30/">Collar Corazón Puro B-30</a> · $89.900</li>
           <li><a href="/producto/B-79/">Colección Mariposas Radiante B-79</a> · $80.900</li>
           <li><a href="/producto/B-68/">Mariposa De Acero B-68</a> · $92.900</li>
@@ -402,14 +409,13 @@
           <li><a href="/producto/B-82/">Collar Astronauta En La Luna B-82</a> · $71.900</li>
           <li><a href="/producto/B-29/">Collar Brillo Sutil B-29</a> · $71.900</li>
           <li><a href="/producto/B-75/">Cadena Corazón Minimalista De Acero B-75</a> · $75.900</li>
-          <li><a href="/producto/B-46/">Collar Alas De Fe B-46</a> · $54.900</li>
+          <li><a href="/producto/B-46/">Collar Alas De Fe B-46</a> · $65.900</li>
           <li><a href="/producto/B-61/">Collar Alas De Protección B-61</a> · $63.900</li>
-          <li><a href="/producto/B-47/">Collar Amor Eterno B-47</a> · $63.900</li>
           <li><a href="/producto/B-71/">Collar Cerezas En Acero B-71</a> · $83.900</li>
           <li><a href="/producto/B-42/">Collar Confianza Inquebrantable B-42</a> · $77.900</li>
           <li><a href="/producto/B-76/">Collar Corazones De Victoria B-76</a> · $77.900</li>
           <li><a href="/producto/B-43/">Conjunto Amor Eterno B-43</a> · $83.900</li>
-          <li><a href="/producto/B-06/">Collar Corazón De Convicción B-06</a> · $54.900</li>
+          <li><a href="/producto/B-06/">Collar Corazón De Convicción B-06</a> · $65.900</li>
           <li><a href="/producto/B-65/">Collar Corazón Minimalista De Acero B-65</a> · $75.900</li>
           <li><a href="/producto/B-84/">Collar Corazón Perla Radiante B-84</a> · $77.900</li>
           <li><a href="/producto/B-11/">Collar Cruz De Salvación B-11</a> · $63.900</li>
@@ -462,7 +468,6 @@
           <li><a href="/producto/BA-06/">Anillo Camino A La Vida BA-06</a> · $77.900</li>
           <li><a href="/producto/BA-15/">Anillo Corazón De Destellos BA-15</a> · $77.900</li>
           <li><a href="/producto/BA-27/">Anillo Corazón De Luz BA-27</a> · $77.900</li>
-          <li><a href="/producto/BA-19/">Anillo Corazón Nacarado BA-19</a> · $77.900</li>
           <li><a href="/producto/BA-04/">Anillo Cruces De Gracia BA-04</a> · $77.900</li>
           <li><a href="/producto/BA-20/">Anillo Delicadeza Celestial BA-20</a> · $77.900</li>
           <li><a href="/producto/BA-34/">Anillo Destello De Gracia BA-34</a> · $77.900</li>
@@ -470,11 +475,11 @@
           <li><a href="/producto/BA-16/">Anillo Elegancia Eterna BA-16</a> · $77.900</li>
           <li><a href="/producto/BA-08/">Anillo Esencia Esmeralda BA-08</a> · $77.900</li>
           <li><a href="/producto/BA-21/">Anillo Esmeralda Real ✨ BA-21</a> · $77.900</li>
-          <li><a href="/producto/BA-30/">Anillo Falange Minimalista Avión BA-30</a> · $44.900</li>
-          <li><a href="/producto/BA-32/">Anillo Falange Minimalista Carita Feliz BA-32</a> · $44.900</li>
-          <li><a href="/producto/BA-29/">Anillo Falange Minimalista Flor BA-29</a> · $44.900</li>
-          <li><a href="/producto/BA-31/">Anillo Falange Minimalista Hoja BA-31</a> · $44.900</li>
-          <li><a href="/producto/BA-28/">Anillo Falange Minimalista Lazo BA-28</a> · $44.900</li>
+          <li><a href="/producto/BA-30/">Anillo Falange Minimalista Avión BA-30</a> · $71.390</li>
+          <li><a href="/producto/BA-32/">Anillo Falange Minimalista Carita Feliz BA-32</a> · $71.390</li>
+          <li><a href="/producto/BA-29/">Anillo Falange Minimalista Flor BA-29</a> · $71.390</li>
+          <li><a href="/producto/BA-31/">Anillo Falange Minimalista Hoja BA-31</a> · $71.390</li>
+          <li><a href="/producto/BA-28/">Anillo Falange Minimalista Lazo BA-28</a> · $71.390</li>
           <li><a href="/producto/BA-38/">Anillo Fiel Provisión BA-38</a> · $77.900</li>
           <li><a href="/producto/BA-03/">Anillo Fortaleza En Dios BA-03</a> · $77.900</li>
           <li><a href="/producto/BA-02/">Anillo Lazo De Amor BA-02</a> · $77.900</li>
@@ -510,8 +515,8 @@
           <li><a href="/producto/B-09/">Pulsera Cruz De Salvación Radiante B-09</a> · $63.900</li>
           <li><a href="/producto/B-04/">Pulsera Eternidad Sagrada B-04</a> · $63.900</li>
           <li><a href="/producto/B-07/">Pulsera Fe Creciente B-07</a> · $65.900</li>
-          <li><a href="/producto/B-40/">Pulsera Herencia Celestial B-40</a> · $42.900</li>
-          <li><a href="/producto/B-41/">Pulsera Herencia Celestial B-41</a> · $59.900</li>
+          <li><a href="/producto/B-40/">Pulsera Herencia Celestial B-40</a> · $67.190</li>
+          <li><a href="/producto/B-41/">Pulsera Herencia Celestial B-41</a> · $71.900</li>
           <li><a href="/producto/B-12/">Pulsera Misión De Fe B-12</a> · $70.900</li>
           <li><a href="/producto/B-36/">Pulsera Noche De Promesa B-36</a> · $75.900</li>
           <li><a href="/producto/B-80/">Pulsera Perlas De Gracia B-80</a> · $77.900</li>
@@ -535,8 +540,6 @@
           <li><a href="/producto/B-013/">Tres Pares De Aretes De Corazón B-013</a> · $57.900</li>
           <li><a href="/producto/B-206/">Zarcillos Corazón Rosa Luz B-206</a> · $77.900</li>
           <li><a href="/producto/B-20/">Zarcillos Reflejo Del Corazón B-20</a> · $71.900</li>
-          <li><a href="/producto/B-205/">Zarcillos Corazón Esmeralda B-205</a> · $75.900</li>
-          <li><a href="/producto/B-015/">Argollas (1 Cm De Ancho) B-015</a> · $75.900</li>
           <li><a href="/producto/B-016/">Argollas (1.5 Cm De Ancho) B-016</a> · $75.900</li>
           <li><a href="/producto/B-017/">Argollas (1.8 Cm De Ancho) B-017</a> · $75.900</li>
           <li><a href="/producto/B-018/">Argollas (2.3 Cm De Ancho) B-018</a> · $75.900</li>
@@ -558,13 +561,6 @@
         </ul>
       </section>
       <section>
-        <h2>Tobilleras</h2>
-        <ul>
-          <li><a href="/producto/B-58/">Tobillera Alas Doradas B-58</a> · $77.900</li>
-          <li><a href="/producto/B-57/">Tobillera Perlas De Esperanza B-57</a> · $77.900</li>
-        </ul>
-      </section>
-      <section>
         <h2>Llaveros</h2>
         <ul>
           <li><a href="/producto/B-64/">Llavero Tiempo Perfecto B-64</a> · $75.900</li>
@@ -574,6 +570,12 @@
         <h2>Relojes</h2>
         <ul>
           <li><a href="/producto/B-90/">Reloj Tiempo Perfecto B-90</a> · $77.900</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Tobilleras</h2>
+        <ul>
+          <li><a href="/producto/B-58/">Tobillera Alas Doradas B-58</a> · $77.900</li>
         </ul>
       </section>
     </main>
@@ -712,7 +714,29 @@
     <script>
       const iframe = document.getElementById('berakhah-iframe');
       const loader = document.getElementById('loader');
-      const hideLoader = () => loader && loader.classList.add('fade-out');
+      const avisosCarga = [];
+      const hideLoader = () => {
+        if (!loader || loader.classList.contains('fade-out')) return;
+        avisosCarga.forEach(clearTimeout);
+        loader.classList.add('fade-out');
+        setTimeout(() => loader.remove(), 700);
+      };
+      // Si la tienda tarda (Render gratis se duerme sin visitas), se dice que falta poco y luego se ofrece WhatsApp
+      avisosCarga.push(setTimeout(() => {
+        const texto = document.getElementById('loader-texto');
+        if (texto) texto.textContent = 'Preparando la colección… unos segundos más ✨';
+      }, 8000));
+      avisosCarga.push(setTimeout(() => {
+        const contenido = loader && loader.querySelector('.loader-content');
+        if (!contenido || contenido.querySelector('.loader-whatsapp')) return;
+        const enlace = document.createElement('a');
+        enlace.className = 'loader-whatsapp';
+        enlace.href = 'https://wa.me/573017517177?text=' + encodeURIComponent('Hola, quiero ver las joyas de Berakhah');
+        enlace.target = '_blank';
+        enlace.rel = 'noopener';
+        enlace.textContent = '¿Prefieres pedir por WhatsApp?';
+        contenido.appendChild(enlace);
+      }, 20000));
 
       // Ruta a abrir: ?p=/producto/x (enlaces compartidos y 404.html) o #/ruta
       const params = new URLSearchParams(window.location.search);
@@ -766,7 +790,7 @@
       #instalar-app .no { background: none; border: 0; color: #8d8471; font-size: 24px; line-height: 1; padding: 2px 4px; }
     </style>
     <div id="instalar-app" role="dialog" aria-label="Instalar la app de Berakhah">
-      <img src="/static/iconos/icon-192.png" alt="" />
+      <img src="/static/iconos/icon-192.png" alt="" loading="lazy" width="46" height="46" />
       <div class="textos">
         <div class="titulo">Instala la app de Berakhah</div>
         <div class="sub" id="instalar-texto">Abre la tienda desde tu pantalla de inicio, en un toque.</div>
@@ -776,7 +800,10 @@
     </div>
     <script>
       (function () {
-        if ('serviceWorker' in navigator) navigator.serviceWorker.register('/app-sw.js').catch(function () {});
+        if ('serviceWorker' in navigator) {
+          var registrar = function () { navigator.serviceWorker.register('/app-sw.js').catch(function () {}); };
+          if (document.readyState === 'complete') registrar(); else window.addEventListener('load', registrar);
+        }
         var caja = document.getElementById('instalar-app');
         var ua = navigator.userAgent || '';
         var instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

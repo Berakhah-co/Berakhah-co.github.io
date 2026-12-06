@@ -11,12 +11,25 @@ background:#0c0b0a;color:#d4af37;font-family:Georgia,serif;text-align:center;pad
 </body></html>`;
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  // Precarga de navegación: el navegador pide la página mientras el service worker arranca (sin ella, abrir la app
+  // instalada espera primero a que arranque el service worker y solo después pide la página)
+  if (self.registration.navigationPreload) {
+    try { await self.registration.navigationPreload.enable(); } catch (err) { /* navegador sin soporte */ }
+  }
+  await self.clients.claim();
+})()));
 
 self.addEventListener('fetch', (e) => {
   // Solo las páginas del propio sitio; todo lo demás pasa directo, como si no hubiera service worker
   if (e.request.mode !== 'navigate' || new URL(e.request.url).origin !== self.location.origin) return;
-  e.respondWith(fetch(e.request).catch(() => new Response(SIN_CONEXION, {
-    status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' }
-  })));
+  e.respondWith((async () => {
+    try {
+      const precargada = await e.preloadResponse;
+      if (precargada) return precargada;
+      return await fetch(e.request);
+    } catch (err) {
+      return new Response(SIN_CONEXION, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    }
+  })());
 });
