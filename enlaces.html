@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berakhah · Joyas con propósito en Medellín</title>
+    <meta name="description" content="Joyas con propósito de Berakhah: mira el catálogo, pide por WhatsApp o por Rappi y recíbelas hoy en Medellín.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0c0b0a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Berakhah Medellín">
+    <meta property="og:title" content="Berakhah · Joyas con propósito">
+    <meta property="og:description" content="Catálogo, pedidos por WhatsApp y por Rappi. Entrega el mismo día en Medellín.">
+    <meta property="og:url" content="https://berakhahmedellin.shop/enlaces">
+    <meta property="og:image" content="https://berakhahmedellin.shop/static/Logo.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/static/iconos/apple-touch-icon.png">
+    <link rel="preconnect" href="https://berakahhshop.onrender.com">
+    <!-- Enlace de la biografía de Instagram (berakhahmedellin.shop/enlaces). Página liviana: carga al instante aunque
+         la tienda esté despertando. Cada botón lleva su etiqueta (utm_campaign=bio / ?c=bio / evento whatsapp «bio»)
+         y en el panel se ve lo que trajo en Publicidad → Instagram → Resultados (src/ig_resultados.py bio()). -->
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: flex; justify-content: center; padding: 32px 16px 28px;
+               background: radial-gradient(ellipse at 50% 20%, #1c160b 0%, #060504 70%) fixed; color: #f3ead7;
+               font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
+        main { width: 100%; max-width: 400px; }
+        .logo { width: 112px; height: 112px; display: block; margin: 0 auto 6px; filter: drop-shadow(0 0 14px rgba(212, 175, 55, .35)); }
+        h1 { font: 600 1.45rem Georgia, "Times New Roman", serif; letter-spacing: 2px; color: #e6c56f; margin: 0; }
+        .lema { margin: 4px 0 24px; color: #bfb399; font-size: .95rem; }
+        .boton { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 14px 20px;
+                 margin: 0 0 12px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 1.12rem;
+                 transition: transform .1s ease; }
+        .boton:active { transform: scale(.98); }
+        .boton:focus-visible, .ultima:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .boton svg { width: 22px; height: 22px; flex: none; }
+        .catalogo { background: linear-gradient(180deg, #ecd081, #d4af37); color: #1a1408; box-shadow: 0 10px 26px rgba(212, 175, 55, .25); }
+        .whatsapp { background: #1f7a45; color: #fff; box-shadow: 0 10px 26px rgba(31, 122, 69, .3); }
+        .rappi { background: #ff441f; color: #fff; box-shadow: 0 10px 26px rgba(255, 68, 31, .28); }
+        .ultima { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 12px; border-radius: 18px; text-align: left;
+                  background: rgba(255, 255, 255, .05); border: 1px solid rgba(230, 197, 111, .28); color: inherit; text-decoration: none; }
+        .ultima[hidden] { display: none; }
+        .ultima img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex: none; background: #15110a; }
+        .ultima .etq { display: block; font-size: .78rem; letter-spacing: .5px; text-transform: uppercase; color: #e6c56f; }
+        .ultima .nombre { display: block; font-weight: 700; margin: 2px 0; }
+        .ultima .precio { color: #f3ead7; }
+        .ultima .antes { color: #9a9080; text-decoration: line-through; margin-left: 6px; font-size: .9rem; }
+        .ultima .ver { display: block; color: #bfb399; font-size: .85rem; margin-top: 2px; }
+        .pie { margin: 22px 0 0; color: #9a9080; font-size: .85rem; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <main>
+        <img class="logo" src="/static/iconos/logo-oro.webp" alt="" width="112" height="112">
+        <h1>BERAKHAH</h1>
+        <p class="lema">Joyas con propósito · Medellín</p>
+
+        <a class="boton catalogo" id="b-catalogo" href="/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=bio&amp;utm_content=catalogo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+            Ver el catálogo
+        </a>
+        <a class="boton whatsapp" id="b-whatsapp" href="https://wa.me/573017517177?text=Hola%2C%20vengo%20de%20Instagram%20y%20quiero%20ver%20sus%20joyas" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+            Pedir por WhatsApp
+        </a>
+        <a class="boton rappi" id="b-rappi" href="/pedir-rappi?c=bio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M10 2h4"/></svg>
+            Pedir en Rappi · llega hoy
+        </a>
+
+        <a class="ultima" id="ultima" hidden>
+            <img id="ultima-foto" alt="" width="84" height="84" referrerpolicy="no-referrer">
+            <span>
+                <span class="etq">Lo último que publicamos</span>
+                <span class="nombre" id="ultima-nombre"></span>
+                <span class="precio" id="ultima-precio"></span>
+                <span class="ver">Verla en la tienda →</span>
+            </span>
+        </a>
+
+        <p class="pie">Empaque de regalo incluido · Envíos a toda Colombia<br>Por Rappi llega el mismo día en Medellín y el Valle de Aburrá</p>
+    </main>
+    <script>
+        (function () {
+            var SERVIDOR = 'https://berakahhshop.onrender.com';
+            var UTM = 'utm_source=instagram&utm_medium=bio&utm_campaign=bio';
+
+            // WhatsApp sale de aquí directo (no pasa por la tienda): se cuenta con un aviso al servidor
+            document.getElementById('b-whatsapp').addEventListener('click', function () {
+                var datos = JSON.stringify({ tipo: 'whatsapp', detalle: 'bio', url: '/enlaces' });
+                try {
+                    if (navigator.sendBeacon && navigator.sendBeacon(SERVIDOR + '/api/evento', datos)) return;
+                } catch (e) {}
+                try { fetch(SERVIDOR + '/api/evento', { method: 'POST', body: datos, mode: 'no-cors', keepalive: true }); } catch (e) {}
+            });
+
+            function pesos(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+            // La joya de la última publicación (la pide a la tienda; si tarda o falla, la tarjeta no aparece).
+            // De paso despierta la tienda, así el catálogo abre más rápido.
+            var ctrl = window.AbortController ? new AbortController() : null;
+            var limite = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+            fetch(SERVIDOR + '/api/ultima-publicacion', ctrl ? { signal: ctrl.signal } : {})
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                    clearTimeout(limite);
+                    var j = d && d.joya;
+                    if (!j || !/^[A-Za-z0-9-]{1,40}$/.test(String(j.id)) || !/^https:\/\//.test(String(j.foto || ''))) return;
+                    var tarjeta = document.getElementById('ultima');
+                    tarjeta.href = '/producto/' + encodeURIComponent(j.id) + '/?' + UTM + '&utm_content=ultima';
+                    document.getElementById('ultima-nombre').textContent = String(j.nombre || '').slice(0, 80);
+                    var precio = document.getElementById('ultima-precio');
+                    var final = Number(j.precio_final) || 0, antes = Number(j.precio) || 0;
+                    if (final > 0) {
+                        precio.textContent = pesos(final);
+                        if (antes > final) {
+                            var tachado = document.createElement('span');
+                            tachado.className = 'antes';
+                            tachado.textContent = pesos(antes);
+                            precio.appendChild(tachado);
+                        }
+                    }
+                    var foto = document.getElementById('ultima-foto');
+                    foto.onload = function () { tarjeta.hidden = false; };
+                    foto.src = j.foto;
+                })
+                .catch(function () {});
+        })();
+    </script>
+</body>
+</html>
