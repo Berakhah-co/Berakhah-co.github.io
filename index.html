@@ -426,7 +426,6 @@
           <li><a href="/producto/B-22/">Collar Flores De Confianza B-22</a> · $65.900</li>
           <li><a href="/producto/B-91/">Collar Latido De Fe B-91</a> · $94.900</li>
           <li><a href="/producto/B-59/">Collar Llave De Fe B-59</a> · $65.900</li>
-          <li><a href="/producto/B-50/">Collar Luz Del Día Y Noche B-50</a> · $87.900</li>
           <li><a href="/producto/B-62/">Collar Luz Divina B-62</a> · $63.900</li>
           <li><a href="/producto/B-25/">Collar Mano Que Sostiene B-25</a> · $58.190</li>
           <li><a href="/producto/B-19/">Collar Melodía Celestial B-19</a> · $58.190</li>
@@ -447,7 +446,6 @@
           <li><a href="/producto/B-150/">Cadena Con Dije Inicial E B-150</a> · $87.990</li>
           <li><a href="/producto/B-152/">Cadena Con Dije Inicial F B-152</a> · $87.990</li>
           <li><a href="/producto/B-155/">Cadena Con Dije Inicial J B-155</a> · $87.990</li>
-          <li><a href="/producto/B-154/">Cadena Con Dije Inicial K B-154</a> · $87.990</li>
           <li><a href="/producto/B-153/">Cadena Con Dije Inicial O B-153</a> · $87.990</li>
           <li><a href="/producto/B-158/">Cadena Con Dije Inicial Q B-158</a> · $87.990</li>
           <li><a href="/producto/B-157/">Cadena Con Dije Inicial U B-157</a> · $87.990</li>
@@ -529,7 +527,6 @@
       <section>
         <h2>Zarcillos</h2>
         <ul>
-          <li><a href="/producto/B-77/">Aretes De Amor B-77</a> · $75.900</li>
           <li><a href="/producto/B-56/">Aretes Mariposa Acero B-56</a> · $75.900</li>
           <li><a href="/producto/B-201/">Aretes Noche Elegante B-201</a> · $77.900</li>
           <li><a href="/producto/B-204/">Aretes Rosa De Luz B-204</a> · $77.900</li>
@@ -597,6 +594,9 @@
        *   Meta:      el píxel de Meta carga SOLO cuando la tienda pide un evento (META_EVENTO), y la tienda lo pide solo si la
        *              dueña encendió la medición en el panel. Cada evento lleva el id con el que el servidor manda el mismo
        *              a la API de conversiones (Meta lo cuenta una vez); las cookies _fbp/_fbc vuelven a la tienda.
+       *   Carga:     cuánto duró la pantalla de carga y cómo terminó (la tienda avisó, se llegó al tope de 70 s o la persona
+       *              se fue antes) va a /api/evento de la tienda, una vez por página (src/rendimiento.py, tarjeta «Cómo
+       *              cargó la tienda» de Tráfico). Sin datos personales; no cuenta robots ni ?no_contar=1.
        */
       window.BerakhahTienda = (function () {
         'use strict';
@@ -680,6 +680,19 @@
           }, 1500);
         }
 
+        // Cuánto duró la pantalla de carga (desde que se abrió la página) y cómo terminó: 'cargo', 'tope' o 'abandono'
+        var cargaInformada = false;
+        function informarCarga(origenTienda, rutaTienda, resultado) {
+          if (cargaInformada || !origenTienda || navigator.webdriver || noContar()) return;
+          cargaInformada = true;
+          var datos = JSON.stringify({ tipo: 'portada', resultado: resultado, ruta: rutaTienda,
+            espera_ms: Math.round(window.performance && performance.now ? performance.now() : 0) });
+          try {
+            if (navigator.sendBeacon && navigator.sendBeacon(origenTienda + '/api/evento', new Blob([datos], { type: 'text/plain' }))) return;
+          } catch (e) {}
+          try { fetch(origenTienda + '/api/evento', { method: 'POST', body: datos, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+        }
+
         // El cliente nunca ve desde qué servidor carga la tienda: solo queda en la consola del navegador (F12)
         function aviso(texto) {
           if (window.console) console.info('[Berakhah] ' + texto);
@@ -711,6 +724,7 @@
               iframe.addEventListener('load', function listo() {
                 iframe.removeEventListener('load', listo);
                 respondio = true;
+                informarCarga(origen, ruta, 'cargo');
                 if (op.alCargar) op.alCargar();
               });
               return;
@@ -721,11 +735,17 @@
               if (!forzado && clave === PRINCIPAL && otra) {
                 console.warn('[Berakhah] ' + SERVIDORES[clave].nombre + ' no respondió; cargando ' + SERVIDORES[otra].nombre + '.');
                 cargar(otra);
-              } else if (op.alCargar) {
-                op.alCargar(); // sin más opciones: se muestra lo que haya
+              } else {
+                informarCarga(origen, ruta, 'tope');
+                if (op.alCargar) op.alCargar(); // sin más opciones: se muestra lo que haya
               }
             }, SERVIDORES[clave].espera);
           }
+
+          // La persona se fue (o cambió de app) con la pantalla de carga todavía puesta
+          function seFue() { if (!respondio) informarCarga(origen, ruta, 'abandono'); }
+          window.addEventListener('pagehide', seFue);
+          document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') seFue(); });
 
           window.addEventListener('message', function (event) {
             if (event.origin !== origen || !event.data) return;
@@ -748,6 +768,7 @@
               if (!respondio) {
                 respondio = true;
                 clearTimeout(temporizador);
+                informarCarga(origen, ruta, 'cargo');
                 if (op.alCargar) op.alCargar();
               }
               ruta = String(event.data.path || '/');

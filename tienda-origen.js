@@ -12,6 +12,9 @@
  *   Meta:      el píxel de Meta carga SOLO cuando la tienda pide un evento (META_EVENTO), y la tienda lo pide solo si la
  *              dueña encendió la medición en el panel. Cada evento lleva el id con el que el servidor manda el mismo
  *              a la API de conversiones (Meta lo cuenta una vez); las cookies _fbp/_fbc vuelven a la tienda.
+ *   Carga:     cuánto duró la pantalla de carga y cómo terminó (la tienda avisó, se llegó al tope de 70 s o la persona
+ *              se fue antes) va a /api/evento de la tienda, una vez por página (src/rendimiento.py, tarjeta «Cómo
+ *              cargó la tienda» de Tráfico). Sin datos personales; no cuenta robots ni ?no_contar=1.
  */
 window.BerakhahTienda = (function () {
   'use strict';
@@ -95,6 +98,19 @@ window.BerakhahTienda = (function () {
     }, 1500);
   }
 
+  // Cuánto duró la pantalla de carga (desde que se abrió la página) y cómo terminó: 'cargo', 'tope' o 'abandono'
+  var cargaInformada = false;
+  function informarCarga(origenTienda, rutaTienda, resultado) {
+    if (cargaInformada || !origenTienda || navigator.webdriver || noContar()) return;
+    cargaInformada = true;
+    var datos = JSON.stringify({ tipo: 'portada', resultado: resultado, ruta: rutaTienda,
+      espera_ms: Math.round(window.performance && performance.now ? performance.now() : 0) });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(origenTienda + '/api/evento', new Blob([datos], { type: 'text/plain' }))) return;
+    } catch (e) {}
+    try { fetch(origenTienda + '/api/evento', { method: 'POST', body: datos, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+  }
+
   // El cliente nunca ve desde qué servidor carga la tienda: solo queda en la consola del navegador (F12)
   function aviso(texto) {
     if (window.console) console.info('[Berakhah] ' + texto);
@@ -126,6 +142,7 @@ window.BerakhahTienda = (function () {
         iframe.addEventListener('load', function listo() {
           iframe.removeEventListener('load', listo);
           respondio = true;
+          informarCarga(origen, ruta, 'cargo');
           if (op.alCargar) op.alCargar();
         });
         return;
@@ -136,11 +153,17 @@ window.BerakhahTienda = (function () {
         if (!forzado && clave === PRINCIPAL && otra) {
           console.warn('[Berakhah] ' + SERVIDORES[clave].nombre + ' no respondió; cargando ' + SERVIDORES[otra].nombre + '.');
           cargar(otra);
-        } else if (op.alCargar) {
-          op.alCargar(); // sin más opciones: se muestra lo que haya
+        } else {
+          informarCarga(origen, ruta, 'tope');
+          if (op.alCargar) op.alCargar(); // sin más opciones: se muestra lo que haya
         }
       }, SERVIDORES[clave].espera);
     }
+
+    // La persona se fue (o cambió de app) con la pantalla de carga todavía puesta
+    function seFue() { if (!respondio) informarCarga(origen, ruta, 'abandono'); }
+    window.addEventListener('pagehide', seFue);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') seFue(); });
 
     window.addEventListener('message', function (event) {
       if (event.origin !== origen || !event.data) return;
@@ -163,6 +186,7 @@ window.BerakhahTienda = (function () {
         if (!respondio) {
           respondio = true;
           clearTimeout(temporizador);
+          informarCarga(origen, ruta, 'cargo');
           if (op.alCargar) op.alCargar();
         }
         ruta = String(event.data.path || '/');
