@@ -22,7 +22,7 @@
     <link rel="canonical" href="https://berakhahmedellin.shop/" />
     <meta name="geo.region" content="CO-ANT" />
     <meta name="geo.placename" content="Medellín" />
-    <meta name="theme-color" content="#0c0b0a" />
+    <meta name="theme-color" content="#f9f8f6" />
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
@@ -40,14 +40,14 @@
     <meta property="og:image:alt" content="Logo de Berakhah, joyería con propósito en Medellín" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://berakhahmedellin.shop/" />
-    <meta property="twitter:title" content="Berakhah — Joyería con Propósito en Medellín" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://berakhahmedellin.shop/" />
+    <meta name="twitter:title" content="Berakhah — Joyería con Propósito en Medellín" />
     <meta
-      property="twitter:description"
+      name="twitter:description"
       content="Collares, anillos, aretes y pulseras con significado. Empaque de regalo y entrega rápida en Medellín."
     />
-    <meta property="twitter:image" content="https://berakhahmedellin.shop/static/Logo.jpg" />
+    <meta name="twitter:image" content="https://berakhahmedellin.shop/static/Logo.jpg" />
 
     <!-- Datos del negocio para Google (joyería en Medellín) -->
     <script type="application/ld+json">
@@ -95,7 +95,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Berakhah" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <link rel="preload" as="image" href="/static/iconos/logo-oro.webp" fetchpriority="high" />
 
@@ -110,18 +110,19 @@
         height: 100%;
         width: 100%;
         overflow: hidden;
-        background-color: #080808;
+        background-color: #f9f8f6;
       }
 
-      /* Pantalla de carga: negro con resplandor dorado, ondas en las esquinas, partículas, el logo con un anillo
-         de luz que lo orbita, puntos de carga y «Cargando…» */
+      /* Pantalla de carga: marfil como la tienda (así el paso a la tienda no salta de negro a claro), con un
+         resplandor dorado suave, ondas en las esquinas, partículas, el logo con un anillo que lo orbita, puntos de
+         carga y «Cargando…» */
       .loader-wrapper {
         position: fixed;
         inset: 0;
-        background: #040302;
+        background: #f9f8f6;
         background-image:
-          radial-gradient(ellipse 60% 45% at 50% 42%, rgba(212, 175, 55, 0.13) 0%, rgba(212, 175, 55, 0.04) 45%, transparent 70%),
-          radial-gradient(circle at 50% 50%, #0d0a06 0%, #040302 75%);
+          radial-gradient(ellipse 60% 45% at 50% 42%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.05) 45%, transparent 70%),
+          radial-gradient(circle at 50% 50%, #fcfbf8 0%, #f3eee4 80%);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -139,13 +140,13 @@
       .loader-onda .brillo.b2 { animation-delay: 2s; }
       .loader-bokeh, .loader-particula { position: absolute; border-radius: 50%; pointer-events: none; }
       .loader-bokeh {
-        background: radial-gradient(circle, rgba(232, 190, 90, 0.35) 0%, rgba(232, 190, 90, 0) 70%);
+        background: radial-gradient(circle, rgba(201, 162, 74, 0.22) 0%, rgba(201, 162, 74, 0) 70%);
         animation: bokeh 6s ease-in-out infinite;
       }
       .loader-particula {
         width: 4px; height: 4px;
-        background: #ffe4a0;
-        box-shadow: 0 0 6px 1px rgba(255, 210, 110, 0.9);
+        background: #c9a24a;
+        box-shadow: 0 0 5px 1px rgba(201, 162, 74, 0.45);
         opacity: 0;
         animation: particula 7s linear infinite;
       }
@@ -180,8 +181,8 @@
         width: 7px; height: 7px;
         margin: -3.5px 0 0 -3.5px;
         border-radius: 50%;
-        background: #e3bd5d;
-        box-shadow: 0 0 6px rgba(227, 189, 93, 0.6);
+        background: #b39b6d;
+        box-shadow: 0 0 4px rgba(179, 155, 109, 0.45);
         opacity: 0.2;
         transform: rotate(calc(var(--i) * 36deg)) translateY(-19px);
         animation: punto 1.2s linear infinite;
@@ -190,7 +191,7 @@
       .loader-texto {
         font-family: Georgia, 'Times New Roman', serif;
         font-style: italic;
-        color: #e6c56f;
+        color: #8a6a2e;
         font-size: 1.15rem;
         letter-spacing: 1px;
         margin-top: 18px;
@@ -207,11 +208,11 @@
         100% { opacity: 0; transform: translateY(-120px) scale(1); }
       }
       @keyframes logoBrillo {
-        0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35)) brightness(1); }
-        50% { filter: drop-shadow(0 0 18px rgba(245, 205, 110, 0.7)) brightness(1.15); }
+        0%, 100% { filter: drop-shadow(0 1px 3px rgba(138, 106, 46, 0.25)); }
+        50% { filter: drop-shadow(0 2px 14px rgba(201, 162, 74, 0.45)); }
       }
       @keyframes punto { 0% { opacity: 1; } 100% { opacity: 0.15; } }
-      @keyframes textoCarga { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+      @keyframes textoCarga { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
         .loader-wrapper *, .loader-wrapper *::before { animation: none !important; }
       }
@@ -225,9 +226,10 @@
         display: inline-block;
         margin-top: 14px;
         padding: 10px 18px;
-        border: 1px solid rgba(230, 197, 111, 0.55);
+        border: 1px solid rgba(138, 106, 46, 0.5);
         border-radius: 999px;
-        color: #e6c56f;
+        background: #fff;
+        color: #8a6a2e;
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.95rem;
         text-decoration: none;
@@ -249,11 +251,11 @@
         max-width: 960px;
         margin: 0 auto;
         padding: 32px 16px;
-        color: #e8e2d6;
+        color: #4a4a4a;
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
       .seo-home a {
-        color: #d4af37;
+        color: #8a6a2e;
       }
       iframe {
         width: 1px;
@@ -270,14 +272,14 @@
       <svg class="loader-onda arriba" viewBox="-40 -40 740 520" aria-hidden="true">
         <defs>
           <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#7a5418" stop-opacity="0" />
-            <stop offset="0.45" stop-color="#f6d27a" />
-            <stop offset="1" stop-color="#8a6420" stop-opacity="0" />
+            <stop offset="0" stop-color="#8a6a2e" stop-opacity="0" />
+            <stop offset="0.45" stop-color="#c9a24a" />
+            <stop offset="1" stop-color="#8a6a2e" stop-opacity="0" />
           </linearGradient>
           <linearGradient id="cinta" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stop-color="#3a2508" stop-opacity="0" />
-            <stop offset="0.5" stop-color="#b8862c" stop-opacity="0.55" />
-            <stop offset="1" stop-color="#3a2508" stop-opacity="0" />
+            <stop offset="0" stop-color="#e9dcc0" stop-opacity="0" />
+            <stop offset="0.5" stop-color="#d8c08a" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#e9dcc0" stop-opacity="0" />
           </linearGradient>
           <filter id="resplandor" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
         </defs>
@@ -327,19 +329,19 @@
           <svg class="loader-orbita" viewBox="0 0 100 100" aria-hidden="true">
             <defs>
               <linearGradient id="anillo" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#f6d27a" stop-opacity="0" />
-                <stop offset="0.5" stop-color="#ffe6a3" stop-opacity="0.95" />
-                <stop offset="1" stop-color="#f6d27a" stop-opacity="0" />
+                <stop offset="0" stop-color="#c9a24a" stop-opacity="0" />
+                <stop offset="0.5" stop-color="#b8862c" stop-opacity="0.9" />
+                <stop offset="1" stop-color="#c9a24a" stop-opacity="0" />
               </linearGradient>
               <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.9" /></filter>
             </defs>
             <g transform="rotate(-9 50 41)">
               <ellipse cx="50" cy="41" rx="47" ry="12.5" fill="none" stroke="url(#anillo)" stroke-width="1.6" filter="url(#halo)" opacity="0.7" />
               <ellipse cx="50" cy="41" rx="47" ry="12.5" fill="none" stroke="url(#anillo)" stroke-width="0.45" />
-              <circle r="1.4" fill="#fff6d6" filter="url(#halo)">
+              <circle r="1.4" fill="#e6c56f" filter="url(#halo)">
                 <animateMotion dur="3.2s" repeatCount="indefinite" path="M3 41 A47 12.5 0 1 1 97 41 A47 12.5 0 1 1 3 41" />
               </circle>
-              <circle r="0.7" fill="#ffffff">
+              <circle r="0.7" fill="#8a6a2e">
                 <animateMotion dur="3.2s" repeatCount="indefinite" path="M3 41 A47 12.5 0 1 1 97 41 A47 12.5 0 1 1 3 41" />
               </circle>
             </g>
@@ -353,18 +355,17 @@
         <svg class="loader-adorno" viewBox="0 0 340 22" aria-hidden="true">
           <defs>
             <linearGradient id="linea" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0">
-              <stop offset="0" stop-color="#c9a24a" stop-opacity="0" />
-              <stop offset="0.5" stop-color="#e6c56f" />
-              <stop offset="1" stop-color="#c9a24a" stop-opacity="0" />
+              <stop offset="0" stop-color="#b39b6d" stop-opacity="0" />
+              <stop offset="0.5" stop-color="#8a6a2e" />
+              <stop offset="1" stop-color="#b39b6d" stop-opacity="0" />
             </linearGradient>
           </defs>
           <line x1="10" y1="11" x2="150" y2="11" stroke="url(#linea)" stroke-width="1.2" />
           <line x1="190" y1="11" x2="330" y2="11" stroke="url(#linea)" stroke-width="1.2" />
-          <path d="M170 3 L177 11 L170 19 L163 11 Z" fill="#e6c56f" />
-          <path d="M156 11 Q160 6 164 11 Q160 16 156 11 Z M184 11 Q180 6 176 11 Q180 16 184 11 Z" fill="#c9a24a" />
+          <path d="M170 3 L177 11 L170 19 L163 11 Z" fill="#8a6a2e" />
+          <path d="M156 11 Q160 6 164 11 Q160 16 156 11 Z M184 11 Q180 6 176 11 Q180 16 184 11 Z" fill="#b39b6d" />
         </svg>
       </div>
-    </div>
     </div>
 
     <noscript>
@@ -377,7 +378,7 @@
       <iframe
         id="berakhah-iframe"
         title="Berakhah Medellín Store"
-        allow="fullscreen; geolocation; microphone; camera; midi; encrypted-media"
+        allow="fullscreen; geolocation; encrypted-media"
         loading="eager"
       >
       </iframe>

@@ -1,0 +1,54 @@
+# Fichas de las joyas, catálogo de la portada y sitemap al día, solos, una vez al día.
+# El original está en berakahhshop: tools/sitio/fichas-diarias.yml (se copia aquí al publicar con
+# python tools/sitio/generar_paginas_seo.py --sitio ...). No lo edites aquí: la próxima publicación lo pisa.
+#
+# Lee solo el catálogo público de la tienda (/api/products, el mismo que ve cualquiera): no usa llaves.
+# Publica solo si algo cambió (joya nueva, oculta, precio, agotada). Se puede correr a mano en
+# Actions → «Fichas al día» → Run workflow.
+name: Fichas al día
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 4:17 a. m. en Colombia, la hora con menos visitas
+  workflow_dispatch: {}
+  push:                    # y una vez cuando cambia la tarea o el generador
+    branches: [main]
+    paths:
+      - '.github/workflows/fichas-diarias.yml'
+      - '.github/generador/**'
+
+permissions:
+  contents: write   # para guardar las fichas nuevas
+  pages: write      # para pedir que se vuelva a publicar el sitio
+
+concurrency:
+  group: fichas-al-dia
+  cancel-in-progress: false
+
+jobs:
+  fichas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generar fichas, catálogo y sitemap desde la tienda
+        run: python3 .github/generador/generar_paginas_seo.py
+
+      - name: Publicar si algo cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A producto sitemap.xml robots.txt index.html
+          if git diff --cached --quiet; then
+            echo "Nada cambió: no se publica."
+            exit 0
+          fi
+          git diff --cached --stat | tail -1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fichas al día ($(date -u +%Y-%m-%d))"
+          git push
+          # Lo que empuja esta tarea no vuelve a publicar el sitio por sí solo: se pide la publicación
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds"
